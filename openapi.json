@@ -1,0 +1,66 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "API Aula",
+    "version": "1.0.0"
+  },
+  "servers": [{
+    "url": "http://localhost:3000"
+    }],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Teste de vida",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/alunos": {
+      "post": {
+        "summary": "Cria um aluno",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["nome", "turma"],
+                "properties": {
+                  "nome": {
+                    "type": "string",
+                    "example": "Maria"
+                  },
+                  "turma": {
+                    "type": "string",
+                    "example": "2A"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+"201": {
+   "description": "Criado",
+    "content": {
+        "application/json": {
+        "schema": {
+            "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
